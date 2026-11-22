@@ -73,8 +73,11 @@ const LanguageButton = styled.button<{ $active: boolean; $tone: 'dark' | 'light'
 `;
 
 /**
- * Показує доступні мови й передає вибір до i18next.
- * compact змінює щільність елемента, а tone добирає контраст для світлого або темного тла.
+ * Показує контрольований перелік `languageOptions` і передає вибір до i18next.
+ * @param compact — зменшує розмір підписів, не змінюючи набір мов.
+ * @param tone — добирає контраст для світлого або темного тла.
+ * @returns Кнопки мов; активною є кнопка, код якої точно збігається з `i18n.language`.
+ * @sideEffects Натискання асинхронно змінює локаль i18next і спричиняє повторний рендер перекладених компонентів.
  */
 export const LanguageSwitcher = ({ compact = false, tone = 'dark' }: LanguageSwitcherProps) => {
   const { i18n } = useTranslation();
