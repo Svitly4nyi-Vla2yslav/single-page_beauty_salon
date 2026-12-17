@@ -1,3 +1,4 @@
+import { DeveloperCredit } from '../DeveloperCredit';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import styled from 'styled-components';
@@ -127,6 +128,7 @@ export const Footer = () => {
           </SocialLinks>
           <p>{t('footer.copyright')}</p>
         </FooterBottom>
+        <DeveloperCredit />
       </FooterCard>
     </FooterShell>
   );
